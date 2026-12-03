@@ -76,17 +76,29 @@ async function migrate () {
             $update['chromeImage.waitForJS'] = template.phantomImage.waitForJS
           }
         } else if (template.recipe === 'phantom-pdf') {
-          if (template.phantom?.margin == null || typeof template.phantom?.margin === 'string') {
+          let margin = template.phantom?.margin
+
+          if (typeof margin === 'string') {
+            try {
+              const parsedMargin = JSON.parse(margin)
+
+              if (parsedMargin != null && typeof parsedMargin === 'object' && !Array.isArray(parsedMargin)) {
+                margin = parsedMargin
+              }
+            } catch (e) {}
+          }
+
+          if (margin == null || typeof margin === 'string') {
             // eslint-disable-next-line no-unused-vars
             for (const side of ['top', 'left', 'bottom', 'right']) {
               const targetSide = `margin${side[0].toUpperCase()}${side.slice(1)}`
-              $update[`chrome.${targetSide}`] = template.phantom?.margin ?? '1cm'
+              $update[`chrome.${targetSide}`] = margin ?? '1cm'
             }
           } else {
             // eslint-disable-next-line no-unused-vars
             for (const side of ['top', 'left', 'bottom', 'right']) {
               const targetSide = `margin${side[0].toUpperCase()}${side.slice(1)}`
-              $update[`chrome.${targetSide}`] = template.phantom?.margin[side] ?? '1cm'
+              $update[`chrome.${targetSide}`] = margin[side] ?? '1cm'
             }
           }
 
@@ -162,7 +174,7 @@ async function migrate () {
             const targetSide = `margin${side[0].toUpperCase()}${side.slice(1)}`
             let newValue
 
-            if (targetSide === 'left' || targetSide === 'right') {
+            if (side === 'left' || side === 'right') {
               newValue = template.wkhtmltopdf?.[targetSide] ?? '10mm'
             } else {
               newValue = template.wkhtmltopdf?.[targetSide] ?? '0mm'

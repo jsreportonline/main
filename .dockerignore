@@ -1,5 +1,4 @@
 node_modules
-package-lock.json
 jsreport.config.json
 dev.config.json
 prod.config.json

@@ -1,30 +1,27 @@
-FROM ubuntu:noble
+FROM ubuntu:26.04
 
 RUN apt-get update && apt-get install -y curl sudo git gnupg bzip2 && \
-    apt-get update && \
     apt-get install -y --no-install-recommends docker.io && \
     # cleanup
-    rm -rf /var/lib/apt/lists/* /var/cache/apt/* && \
-    rm -rf /src/*.deb
+    rm -rf /var/lib/apt/lists/* /var/cache/apt/* /tmp/*
 
 RUN mkdir -p /usr/src/app
-RUN rm -rf /tmp/*
 
 ENV NVM_DIR=/root/.nvm
-ENV NODE_VERSION=24.22.0
+ENV NODE_VERSION=24.23.0
 
 # node
 RUN curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash && \
     /bin/bash -c "source $NVM_DIR/nvm.sh && nvm install $NODE_VERSION && nvm use --delete-prefix $NODE_VERSION"
 
-ENV NODE_PATH=$NVM_DIR/v$NODE_VERSION/lib/node_modules
+ENV NODE_PATH=$NVM_DIR/versions/node/v$NODE_VERSION/lib/node_modules
 ENV PATH=$NVM_DIR/versions/node/v$NODE_VERSION/bin:$PATH
 
 WORKDIR /usr/src/app
 
-COPY package.json /usr/src/app/
+COPY package.json package-lock.json /usr/src/app/
 
-RUN npm install --production && \
+RUN npm ci --omit=dev && \
     npm cache clean -f && \
     rm -rf /tmp/*
 

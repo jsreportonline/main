@@ -13959,7 +13959,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
 // extracted by mini-css-extract-plugin
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({"plans":"x-RuuqPE-UpgradePlanModal-plans","selected":"x-RuuqPE-UpgradePlanModal-selected"});
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({"plans":"x-jimEdw-UpgradePlanModal-plans","selected":"x-jimEdw-UpgradePlanModal-selected"});
 
 /***/ }),
 /* 11 */
@@ -14975,6 +14975,15 @@ jsreport_studio__WEBPACK_IMPORTED_MODULE_0___default().readyListeners.push(() =>
     const toLaunch = pendingModalsLaunch.splice(0, 1);
     toLaunch[0]();
   }, 300);
+  pendingModalsLaunch.push(() => jsreport_studio__WEBPACK_IMPORTED_MODULE_0___default().openModal(props => {
+    return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", null, "Test your templates before the jsreportonline v4 upgrade"), /*#__PURE__*/React.createElement("p", null, "jsreportonline will be upgraded to jsreport v4 at the end of Q1 2027. The upgrade brings the full set of jsreport v4 features. This test environment lets you check your templates before then."), /*#__PURE__*/React.createElement("p", null, "This is a separate environment with a copy of the production data from December 3, 2026. Changes you make here are not copied to production."), /*#__PURE__*/React.createElement("h3", null, "Removed recipes"), /*#__PURE__*/React.createElement("p", null, "v4 no longer supports the ", /*#__PURE__*/React.createElement("code", null, "phantom-pdf"), ", ", /*#__PURE__*/React.createElement("code", null, "electron-pdf"), " and ", /*#__PURE__*/React.createElement("code", null, "wkhtmltopdf"), " recipes. Templates using them were automatically switched to ", /*#__PURE__*/React.createElement("code", null, "chrome-pdf"), " here, and the same will happen in production during the upgrade. The migration only changes the recipe and doesn't adjust your template's layout or styles, so the output may look different than with the original recipe."), /*#__PURE__*/React.createElement("p", null, "If the output here looks fine, you don't need to do anything."), /*#__PURE__*/React.createElement("p", null, "If it needs adjustments, update the template in production at ", /*#__PURE__*/React.createElement("a", {
+      href: "https://jsreportonline.net",
+      rel: "noreferrer",
+      target: "_blank"
+    }, "https://jsreportonline.net"), " to use ", /*#__PURE__*/React.createElement("code", null, "chrome-pdf"), " before the upgrade."), /*#__PURE__*/React.createElement("h3", null, "Chromium update"), /*#__PURE__*/React.createElement("p", null, "v4 uses the latest Chromium, so templates that already use ", /*#__PURE__*/React.createElement("code", null, "chrome-pdf"), " may render slightly differently. Please check them as well."), /*#__PURE__*/React.createElement("p", null, "Questions or problems? Contact ", /*#__PURE__*/React.createElement("a", {
+      href: "mailto:support@jsreport.net"
+    }, "support@jsreport.net"), " and we'll work through it with you."));
+  }));
   if (creditsExceeded) {
     pendingModalsLaunch.push(creditsExceededModal);
   }

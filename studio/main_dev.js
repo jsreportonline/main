@@ -57,6 +57,35 @@ Studio.readyListeners.push(() => {
     toLaunch[0]()
   }, 300)
 
+  pendingModalsLaunch.push(() => Studio.openModal((props) => {
+    return (
+      <div>
+        <h2>Test your templates before the jsreportonline v4 upgrade</h2>
+
+        <p>jsreportonline will be upgraded to jsreport v4 at the end of Q1 2027.
+          The upgrade brings the full set of jsreport v4 features.
+          This test environment lets you check your templates before then.
+        </p>
+
+        <p>This is a separate environment with a copy of the production data from December 3, 2026. Changes you make here are not copied to production.
+        </p>
+
+        <h3>Removed recipes</h3>
+        <p>v4 no longer supports the <code>phantom-pdf</code>, <code>electron-pdf</code> and <code>wkhtmltopdf</code> recipes.
+          Templates using them were automatically switched to <code>chrome-pdf</code> here, and the same will happen in production during the upgrade.
+          The migration only changes the recipe and doesn't adjust your template's layout or styles, so the output may look different than with the original recipe.
+        </p>
+        <p>If the output here looks fine, you don't need to do anything.</p>
+        <p>If it needs adjustments, update the template in production at <a href='https://jsreportonline.net' rel='noreferrer' target='_blank'>https://jsreportonline.net</a> to use <code>chrome-pdf</code> before the upgrade.</p>
+
+        <h3>Chromium update</h3>
+        <p>v4 uses the latest Chromium, so templates that already use <code>chrome-pdf</code> may render slightly differently. Please check them as well.</p>
+
+        <p>Questions or problems? Contact <a href='mailto:support@jsreport.net'>support@jsreport.net</a> and we'll work through it with you.</p>
+      </div>
+    )
+  }))
+
   if (creditsExceeded) {
     pendingModalsLaunch.push(creditsExceededModal)
   }
