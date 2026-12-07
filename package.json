@@ -16,7 +16,7 @@
   "scripts": {
     "build": "jsreport-studio-build",
     "lint": "standard",
-    "test": "docker pull jsreportonline/worker:3.11.0&&mocha --timeout 30000 --exit test"
+    "test": "docker pull jsreportonline/worker:4.15.0&&mocha --timeout 30000 --exit test"
   },
   "dependencies": {
     "@jsreport/jsreport-assets": "4.3.4",

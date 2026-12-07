@@ -23,7 +23,7 @@ module.exports = extend(true, {}, { ...process.env }, {
     dockerWorkers: {
       numberOfWorkers: 2,
       container: {
-        image: 'jsreportonline/worker:3.11.0 '
+        image: 'jsreportonline/worker:4.15.0 '
       }
     },
     authentication: {
