@@ -44,7 +44,7 @@ async function migrate () {
 
   logger.info(`using aws s3 bucket: ${awsS3Bucket}`)
 
-  const client = await MongoClient.connect(connectionString, { useNewUrlParser: true, useUnifiedTopology: true })
+  const client = await MongoClient.connect(connectionString)
   const rootDb = client.db(rootDatabase)
   const db = client.db(database)
 

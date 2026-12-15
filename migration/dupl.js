@@ -17,7 +17,7 @@ const logger = winston.createLogger({
 
 async function migrate () {
   logger.info(`connecting to ${connectionString}, root db: ${rootDatabase}, db: ${database}`)
-  const client = await MongoClient.connect(connectionString, { useNewUrlParser: true })
+  const client = await MongoClient.connect(connectionString)
   const rootDb = client.db(rootDatabase)
   const db = client.db(database)
   const tenantsWithDuplicates = {}

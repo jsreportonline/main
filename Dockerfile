@@ -1,6 +1,6 @@
 FROM ubuntu:26.04
 
-RUN apt-get update && apt-get install -y curl sudo git gnupg bzip2 && \
+RUN apt-get update && apt-get install -y curl sudo git gnupg bzip2 libatomic1 && \
     apt-get install -y --no-install-recommends docker.io && \
     # cleanup
     rm -rf /var/lib/apt/lists/* /var/cache/apt/* /tmp/*
@@ -8,7 +8,7 @@ RUN apt-get update && apt-get install -y curl sudo git gnupg bzip2 && \
 RUN mkdir -p /usr/src/app
 
 ENV NVM_DIR=/root/.nvm
-ENV NODE_VERSION=24.23.0
+ENV NODE_VERSION=26.15.0
 
 # node
 RUN curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash && \
