@@ -13959,7 +13959,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
 // extracted by mini-css-extract-plugin
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({"plans":"x-p2GU1y-UpgradePlanModal-plans","selected":"x-p2GU1y-UpgradePlanModal-selected"});
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({"plans":"x-ro4OOe-UpgradePlanModal-plans","selected":"x-ro4OOe-UpgradePlanModal-selected"});
 
 /***/ }),
 /* 11 */
@@ -14976,7 +14976,7 @@ jsreport_studio__WEBPACK_IMPORTED_MODULE_0___default().readyListeners.push(() =>
     toLaunch[0]();
   }, 300);
   pendingModalsLaunch.push(() => jsreport_studio__WEBPACK_IMPORTED_MODULE_0___default().openModal(props => {
-    return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", null, "Test your templates before the jsreportonline v4 upgrade"), /*#__PURE__*/React.createElement("p", null, "jsreportonline will be upgraded to jsreport v4 at the end of Q1 2027. Please use this test environment to check that your templates work as expected."), /*#__PURE__*/React.createElement("p", null, "This is a separate environment with a copy of the production data from December 3, 2026. Changes you make here are not copied to production. If a template needs adjustments, update it in production at ", /*#__PURE__*/React.createElement("a", {
+    return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", null, "Test your templates before the jsreportonline v4 upgrade"), /*#__PURE__*/React.createElement("p", null, "jsreportonline will be upgraded to jsreport v4 at the end of Q1 2027. Please use this test environment to check that your templates work as expected."), /*#__PURE__*/React.createElement("p", null, "This is a separate environment with a copy of the production data from December 18, 2026. Changes you make here are not copied to production. If a template needs adjustments, update it in production at ", /*#__PURE__*/React.createElement("a", {
       href: "https://jsreportonline.net",
       rel: "noreferrer",
       target: "_blank"

@@ -64,7 +64,7 @@ Studio.readyListeners.push(() => {
 
         <p>jsreportonline will be upgraded to jsreport v4 at the end of Q1 2027. Please use this test environment to check that your templates work as expected.</p>
 
-        <p>This is a separate environment with a copy of the production data from December 3, 2026. Changes you make here are not copied to production.
+        <p>This is a separate environment with a copy of the production data from December 18, 2026. Changes you make here are not copied to production.
           If a template needs adjustments, update it in production at <a href='https://jsreportonline.net' rel='noreferrer' target='_blank'>jsreportonline.net</a>.
         </p>
 

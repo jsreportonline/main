@@ -8,14 +8,14 @@ RUN apt-get update && apt-get install -y curl sudo git gnupg bzip2 libatomic1 &&
 RUN mkdir -p /usr/src/app
 
 ENV NVM_DIR=/root/.nvm
-ENV NODE_VERSION=26.15.0
+ENV NODE_MAJOR=26
 
-# node
+# node, the latest release of the major version, linked to a fixed path because the exact version isn't known here
 RUN curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash && \
-    /bin/bash -c "source $NVM_DIR/nvm.sh && nvm install $NODE_VERSION && nvm use --delete-prefix $NODE_VERSION"
+    /bin/bash -c "source $NVM_DIR/nvm.sh && nvm install $NODE_MAJOR && nvm use --delete-prefix $NODE_MAJOR && ln -s \$(nvm_version_path \$(nvm version $NODE_MAJOR)) $NVM_DIR/current"
 
-ENV NODE_PATH=$NVM_DIR/versions/node/v$NODE_VERSION/lib/node_modules
-ENV PATH=$NVM_DIR/versions/node/v$NODE_VERSION/bin:$PATH
+ENV NODE_PATH=$NVM_DIR/current/lib/node_modules
+ENV PATH=$NVM_DIR/current/bin:$PATH
 
 WORKDIR /usr/src/app
 
