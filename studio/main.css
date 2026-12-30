@@ -1,12 +1,12 @@
-.x-wwT8SH-UpgradePlanModal-plans > * {
+.x-XWTazE-UpgradePlanModal-plans > * {
   color: white;
 }
 
-.x-wwT8SH-UpgradePlanModal-plans > button > h3 {
+.x-XWTazE-UpgradePlanModal-plans > button > h3 {
   color: white;
 }
 
-.x-wwT8SH-UpgradePlanModal-plans > button {
+.x-XWTazE-UpgradePlanModal-plans > button {
   width: 10rem;
   margin: 5px;
   border: 0px;
@@ -14,10 +14,10 @@
   color: white;
 }
 
-.x-wwT8SH-UpgradePlanModal-plans > button:hover {
+.x-XWTazE-UpgradePlanModal-plans > button:hover {
   background-color: #898989 !important;
 }
 
-.x-wwT8SH-UpgradePlanModal-selected {
+.x-XWTazE-UpgradePlanModal-selected {
     border: $button-confirmation-backgroundColor 4px solid !important;
 }

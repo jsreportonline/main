@@ -57,6 +57,25 @@ Studio.readyListeners.push(() => {
     toLaunch[0]()
   }, 300)
 
+  pendingModalsLaunch.push(() => Studio.openModal((props) => {
+    return (
+      <div>
+        <h2>Announcement</h2>
+        <p>
+          <b>jsreportonline will be updated to jsreport v4 at the end of Q1 2027.</b>
+        </p>
+        <p>
+          The update includes breaking changes that can affect your templates.<br />
+          Please read the <a href='https://jsreport.net/blog/jsreportonline-gets-v4' rel='noreferrer' target='_blank'>blog post</a> with
+          the details and test your templates before the update.
+        </p>
+        <div className='button-bar'>
+          <button className='button confirmation' onClick={() => props.close()}>ok</button>
+        </div>
+      </div>
+    )
+  }))
+
   if (creditsExceeded) {
     pendingModalsLaunch.push(creditsExceededModal)
   }
