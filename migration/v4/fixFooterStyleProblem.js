@@ -18,6 +18,10 @@ const logger = winston.createLogger({
 const hasPossibleProblemRegexp =
   /(\.main\s*{[^}]*display:\s*flex;[^}]*flex-direction:\s*column;[^}]*justify-content:\s*space-between;[^}]*width:\s*100%;[^}]*height:\s*)(100%)(;[^}]*})/
 
+// the fix applies only in the new chromium (field-sizing is supported since chrome 123), the old chromium of jsreportonline 3.x
+// ignores it, so the migration can run before the 4.x deploy
+const newChromiumCondition = '@supports (field-sizing: content)'
+
 async function migrate () {
   logger.info(`connecting to ${connectionString}, root db: ${rootDatabase}, db: ${database}`)
 
@@ -52,9 +56,10 @@ async function migrate () {
         })
 
         // there can be multiple definitions in the content,
-        // make sure to update all with the "g" flag
+        // make sure to update all with the "g" flag,
+        // the nested rule at the end of the .main rule overrides the height only in the new chromium
         const newContent = entity.content.toString().replace(
-          new RegExp(hasPossibleProblemRegexp, 'g'), '$1100vh$3'
+          new RegExp(hasPossibleProblemRegexp, 'g'), (match) => `${match.slice(0, -1)} ${newChromiumCondition} { height: 100vh; } }`
         )
 
         await db.collection(entitySet).updateOne({
@@ -85,7 +90,8 @@ async function migrate () {
 
 async function getTemplatesAndAssetsWithProblematicFooterStyle (db, tenantName) {
   function hasPossibleProblem (content) {
-    return content != null && hasPossibleProblemRegexp.test(content)
+    // the already migrated content contains the condition
+    return content != null && hasPossibleProblemRegexp.test(content) && !content.includes(newChromiumCondition)
   }
 
   const problematicEntities = []

@@ -27,6 +27,7 @@ async function migrate () {
   let currentTenant
   let tCounter = 1
   let templatesMigrated = 0
+  let htmlToXlsxTemplatesMigrated = 0
 
   try {
     // eslint-disable-next-line no-unused-vars
@@ -76,17 +77,10 @@ async function migrate () {
             $update['chromeImage.waitForJS'] = template.phantomImage.waitForJS
           }
         } else if (template.recipe === 'phantom-pdf') {
-          let margin = template.phantom?.margin
+          // phantomjs always prints the backgrounds, chrome only with the printBackground option
+          $update['chrome.printBackground'] = true
 
-          if (typeof margin === 'string') {
-            try {
-              const parsedMargin = JSON.parse(margin)
-
-              if (parsedMargin != null && typeof parsedMargin === 'object' && !Array.isArray(parsedMargin)) {
-                margin = parsedMargin
-              }
-            } catch (e) {}
-          }
+          const margin = parsePhantomMargin(template.phantom?.margin)
 
           if (margin == null || typeof margin === 'string') {
             // eslint-disable-next-line no-unused-vars
@@ -167,6 +161,8 @@ async function migrate () {
             $update['chrome.waitForJS'] = template.electron.waitForJS
           }
         } else if (template.recipe === 'wkhtmltopdf') {
+          // wkhtmltopdf prints the backgrounds by default, chrome only with the printBackground option
+          $update['chrome.printBackground'] = true
           $update['chrome.landscape'] = template.wkhtmltopdf?.orientation === 'landscape'
 
           // eslint-disable-next-line no-unused-vars
@@ -220,6 +216,20 @@ async function migrate () {
       }
 
       templatesMigrated += templatesToMigrate.length
+
+      // html-to-xlsx doesn't support the phantom html engine anymore
+      const htmlToXlsxResult = await db.collection('templates').updateMany({
+        tenantId: currentTenant,
+        recipe: 'html-to-xlsx',
+        'htmlToXlsx.htmlEngine': 'phantom'
+      }, {
+        $set: { 'htmlToXlsx.htmlEngine': 'chrome' }
+      }, {
+        // there are templates with no name, this allows to continue the migration for those
+        bypassDocumentValidation: true
+      })
+
+      htmlToXlsxTemplatesMigrated += htmlToXlsxResult.modifiedCount
     }
   } catch (e) {
     e.message = `Current tenant: ${currentTenant}, Error: ${e.message}`
@@ -232,15 +242,77 @@ async function migrate () {
     logger.info('no entities to migrate!')
   }
 
+  if (htmlToXlsxTemplatesMigrated > 0) {
+    logger.info(`migrated html-to-xlsx templates from phantom to chrome html engine ${htmlToXlsxTemplatesMigrated}`)
+  } else {
+    logger.info('no html-to-xlsx templates with phantom html engine to migrate!')
+  }
+
   await client.close()
 }
 
-function prepareHeaderFooter (content) {
+// phantom-pdf accepts the margin also as a json string with the sides, like '{"top":"1cm","left":"1cm"}'
+function parsePhantomMargin (margin) {
+  if (typeof margin !== 'string') {
+    return margin
+  }
+
+  const trimmed = margin.trim()
+
+  if (trimmed === '') {
+    return null
+  }
+
+  if (trimmed.startsWith('{')) {
+    try {
+      return JSON.parse(trimmed)
+    } catch {
+      return margin
+    }
+  }
+
+  return margin
+}
+
+function prepareHeaderFooter (originalContent) {
   const styleTag = '<style>html, body { font-size: 12px; }</style>'
 
-  if (typeof content !== 'string' || content.trim() === '') {
+  if (typeof originalContent !== 'string' || originalContent.trim() === '') {
     return `<html>\n<head>\n${styleTag}\n</head>\n<body>\n</body>\n</html>`
   }
+
+  // chrome fails the whole print with "Printing failed" when the header/footer template links a remote stylesheet,
+  // the remote stylesheets and fonts aren't loaded in the chrome header/footer anyway
+  // the phantom page number placeholders and the wkhtmltopdf page number elements (filled by a script from the url)
+  // are replaced with the chrome classes
+  const content = originalContent
+    .replace(/<link\b[^>]*\bhref\s*=\s*["']?\s*(?:https?:)?\/\/[^>]*>/gi, '')
+    .replace(/\{#pageNum\}/g, '<span class="pageNumber"></span>')
+    .replace(/\{#numPages\}/g, '<span class="totalPages"></span>')
+    .replace(/<[a-z][a-z0-9]*\b[^>]*\bid\s*=\s*(["']?)(page|topage)\1(?=[\s>/])[^>]*>/gi, (tag, quote, id) => {
+      const chromeClass = id.toLowerCase() === 'page' ? 'pageNumber' : 'totalPages'
+      const classAttrRegExp = /\bclass\s*=\s*(["'])/i
+
+      if (classAttrRegExp.test(tag)) {
+        return tag.replace(classAttrRegExp, (attr) => `${attr}${chromeClass} `)
+      }
+
+      return tag.replace(/\s*\/?>$/, (end) => ` class="${chromeClass}"${end}`)
+    })
+    .replace(/(\bclass\s*=\s*)(["'])([^"']*)\2/gi, (attr, prefix, quote, value) => {
+      const classes = value.split(/\s+/)
+      const added = []
+
+      if (classes.includes('page') && !classes.includes('pageNumber')) {
+        added.push('pageNumber')
+      }
+
+      if (classes.includes('topage') && !classes.includes('totalPages')) {
+        added.push('totalPages')
+      }
+
+      return added.length > 0 ? `${prefix}${quote}${[...added, value].join(' ')}${quote}` : attr
+    })
 
   const headTagRegExp = /<head(?:\s[^>]*)?>/i
   const bodyTagRegExp = /<body(?:\s[^>]*)?>/i
